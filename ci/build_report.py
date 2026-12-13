@@ -1,7 +1,5 @@
 import json
 import os
-import sys
-import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 
@@ -42,16 +40,7 @@ def main():
     with open("report.json", "w", encoding="utf-8") as f:
         json.dump(report, f, indent=2)
 
-    url = os.environ.get("RECEIVER_URL", "http://127.0.0.1:5001/report")
-    req = urllib.request.Request(
-        url, data=json.dumps(report).encode(), headers={"Content-Type": "application/json"}, method="POST"
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=15) as resp:
-            print("Report sent to receiver, HTTP", resp.status)
-    except Exception as e:
-        print("FAILED to send report:", e)
-        sys.exit(1)
+    print(json.dumps(report, indent=2))
 
 
 if __name__ == "__main__":
